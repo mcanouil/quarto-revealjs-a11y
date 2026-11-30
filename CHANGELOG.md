@@ -3,6 +3,7 @@
 ## Unreleased
 
 - fix: Move the focus to the new slide again with Quarto 1.11.7 and later. Quarto now focuses the deck before it hides the slide you leave, and the focus stayed there. (#43)
+- build: Require Quarto 1.11.9 or later, the release the plugin is now tested against. (#43)
 
 ## 0.3.1 (2026-11-27)
 
