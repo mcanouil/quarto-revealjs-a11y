@@ -267,9 +267,11 @@ try {
   await page.evaluate((id) => document.getElementById(id).focus(), WIDGET);
   await goToSlide(FRAME_SLIDE);
   await page
-    .waitForFunction(() => document.activeElement !== document.body, null, {
-      timeout: 5000,
-    })
+    .waitForFunction(
+      () => window.Reveal.getCurrentSlide().contains(document.activeElement),
+      null,
+      { timeout: 5000 },
+    )
     .catch(() => {});
   const movedHolder = await focusHolder();
   check(
