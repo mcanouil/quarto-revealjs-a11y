@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Move the focus to the new slide again with Quarto 1.11.7 and later. Quarto now focuses the deck before it hides the slide you leave, and the focus stayed there. (#43)
+
 ## 0.3.1 (2026-11-27)
 
 - fix: Hide the shadow of the settings panel while the panel is closed. The closed panel sits off-screen, and its shadow showed as a dark strip at the edge of every slide.
