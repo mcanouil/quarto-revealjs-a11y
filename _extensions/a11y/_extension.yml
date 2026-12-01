@@ -1,6 +1,6 @@
 title: Reveal.js A11y
 author: Mickaël Canouil
-version: 0.3.2
+version: 0.3.3
 quarto-required: ">=1.11.9"
 contributes:
   revealjs-plugins:
