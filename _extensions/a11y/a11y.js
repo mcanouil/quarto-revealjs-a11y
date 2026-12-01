@@ -1458,7 +1458,7 @@ window.RevealjsA11y =
         role: "option",
         tabindex: "0",
         "data-font": family,
-        style: "font-family: '" + family.replace(/'/g, "\\'") + "'",
+        style: "font-family: '" + family.replace(/\\/g, "\\\\").replace(/'/g, "\\'") + "'",
       });
       item.textContent = family;
       item.addEventListener("click", () => onPick(family));
