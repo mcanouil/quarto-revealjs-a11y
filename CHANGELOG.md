@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.3 (2026-12-01)
+
 - fix: Show local font names that contain a backslash correctly in the font picker. The backslash was not escaped, so the name broke the preview style of its list item.
 
 ## 0.3.2 (2026-12-01)
