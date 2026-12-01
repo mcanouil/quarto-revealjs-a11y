@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Show local font names that contain a backslash correctly in the font picker. The backslash was not escaped, so the name broke the preview style of its list item.
+
 ## 0.3.2 (2026-12-01)
 
 - fix: Move the focus to the new slide again with Quarto 1.11.7 and later. Quarto now focuses the deck before it hides the slide you leave, and the focus stayed there. (#43)
