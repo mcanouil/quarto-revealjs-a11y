@@ -2788,6 +2788,7 @@ window.RevealjsA11y =
 
         toggleHighContrastClass(false);
         revealElement.classList.remove(
+          CSS_PREFIX,
           `${CSS_PREFIX}-focus-indicators`,
           `${CSS_PREFIX}-reduced-motion`,
           `${CSS_PREFIX}-link-highlight`,

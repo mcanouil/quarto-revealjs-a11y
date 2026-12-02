@@ -31,40 +31,31 @@ async function inspect(browser, target) {
   await page.waitForFunction(() => window.Reveal?.isReady?.());
   const state = await page.evaluate(() => {
     const reveal = document.querySelector(".reveal");
-    // A print rule of the plugin that selects the deck without the plugin class.
-    const unscopedPrintRules = [];
-    for (const sheet of document.styleSheets) {
-      let rules;
-      try {
-        rules = sheet.cssRules;
-      } catch {
-        continue;
-      }
+    // A rule of the plugin stylesheet that selects the deck without the
+    // plugin class.
+    const unscopedRules = [];
+    const collect = (rules) => {
       for (const rule of rules) {
-        if (
-          rule instanceof CSSMediaRule &&
-          rule.conditionText.includes("print") &&
-          /\/a11y\.css/.test(sheet.href ?? "")
-        ) {
-          for (const inner of rule.cssRules) {
-            for (const selector of inner.selectorText?.split(",") ?? []) {
-              if (
-                /(^|\s)\.reveal(?![\w-])/.test(selector.trim()) &&
-                !selector.includes("revealjs-a11y")
-              ) {
-                unscopedPrintRules.push(selector.trim());
-              }
-            }
+        if (rule.cssRules) collect(rule.cssRules);
+        for (const selector of rule.selectorText?.split(",") ?? []) {
+          if (
+            /(^|\s)\.reveal(?![\w-])/.test(selector.trim()) &&
+            !selector.includes("revealjs-a11y")
+          ) {
+            unscopedRules.push(selector.trim());
           }
         }
       }
+    };
+    for (const sheet of document.styleSheets) {
+      if (/\/a11y\.css/.test(sheet.href ?? "")) collect(sheet.cssRules);
     }
     return {
       hasClass: reveal.classList.contains("revealjs-a11y"),
       skipLinks: document.querySelectorAll(".revealjs-a11y-skip-link").length,
       menus: document.querySelectorAll("#revealjs-a11y-menu").length,
       landmarks: document.querySelectorAll(".slides section[role]").length,
-      unscopedPrintRules,
+      unscopedRules,
     };
   });
   check(errors.length === 0, `${target}: page errors: ${errors.join("; ")}`);
@@ -82,8 +73,8 @@ check(enabled.hasClass, "enabled deck: the deck lacks the plugin class");
 check(enabled.skipLinks === 1, "enabled deck: expected one skip link");
 check(enabled.menus === 1, "enabled deck: expected the settings panel");
 check(
-  enabled.unscopedPrintRules.length === 0,
-  `a print rule reaches a deck without the plugin class: ${enabled.unscopedPrintRules.join(" | ")}`,
+  enabled.unscopedRules.length === 0,
+  `a stylesheet rule reaches a deck without the plugin class: ${enabled.unscopedRules.join(" | ")}`,
 );
 
 check(!disabled.hasClass, "disabled deck: the deck has the plugin class");

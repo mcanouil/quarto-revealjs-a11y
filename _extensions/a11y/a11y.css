@@ -409,12 +409,12 @@
    Transcript - Hide blocks in normal slide view
    ========================================================================= */
 
-.reveal .slides .transcript {
+.reveal.revealjs-a11y .slides .transcript {
   display: none;
 }
 
 /* Show transcript blocks below each slide in print-pdf mode. */
-.print-pdf .reveal .slides .transcript {
+.print-pdf .reveal.revealjs-a11y .slides .transcript {
   display: block;
   margin-top: 1rem;
   padding: 1rem;
