@@ -26,7 +26,15 @@ node print-fragments-check.mjs _fragments-fixture.html separated
 node print-fragments-check.mjs _fragments-together-fixture.html together
 node high-contrast-check.mjs _high-contrast-fixture.html
 node closed-menu-shadow-check.mjs _a11y-fixture.html
+node enabled-check.mjs _a11y-fixture.html _disabled-fixture.html
 ```
+
+## Enabled switch check
+
+`tests/_quarto.yml` sets `revealjs-a11y: { enabled: true }` for the project.
+`tests/_disabled-fixture.qmd` sets `enabled: false`, so `tests/enabled-check.mjs` shows that the deck setting wins.
+The disabled deck has no plugin class, no skip link, no settings panel and no slide landmark.
+The check also makes sure that no print rule of the stylesheet reaches a deck without the plugin class.
 
 ## Slide landmark keyboard check
 

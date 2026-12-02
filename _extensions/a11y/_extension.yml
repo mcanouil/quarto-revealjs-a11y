@@ -10,4 +10,4 @@ contributes:
       stylesheet:
         - a11y.css
       config:
-        revealjs-a11y: true
+        revealjsA11y: {}

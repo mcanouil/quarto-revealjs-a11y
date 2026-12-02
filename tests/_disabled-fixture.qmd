@@ -1,0 +1,18 @@
+---
+title: "Disabled fixture"
+format:
+  revealjs:
+    revealjs-plugins:
+      - a11y
+revealjs-a11y:
+  enabled: false
+---
+
+## Text and links
+
+A slide with a paragraph and a [link](https://example.com).
+
+## Second slide
+
+- A first item.
+- A second item.

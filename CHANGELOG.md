@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat!: Add the `enabled` option, and read every option from an object. Set `revealjs-a11y: { enabled: false }` to leave a deck as Quarto makes it. The old form `revealjs-a11y: true` is no longer read, so write `revealjs-a11y: {}` or leave the key out.
+
 ## 0.3.3 (2026-12-01)
 
 - fix: Show local font names that contain a backslash correctly in the font picker. The backslash was not escaped, so the name broke the preview style of its list item.
