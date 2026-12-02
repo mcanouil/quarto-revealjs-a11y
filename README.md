@@ -12,6 +12,16 @@ This will install the extension under the `_extensions` subdirectory.
 
 If you're using version control, you will want to check in this directory.
 
+## Switching the plugin off
+
+The plugin is on for each deck that lists it.
+To leave one deck as Quarto makes it, set `enabled: false`:
+
+```yaml
+revealjs-a11y:
+  enabled: false
+```
+
 ## Documentation
 
 The full documentation lives at <https://m.canouil.dev/quarto-revealjs-a11y/>: every option and its default, the keyboard shortcuts, what persists between visits, the print behaviour, and a deck with every control enabled so you can try them.

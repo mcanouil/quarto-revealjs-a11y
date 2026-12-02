@@ -68,3 +68,7 @@ jobs:
             tests/_fragments-fixture.html
             tests/_fragments-together-fixture.html
             tests/_high-contrast-fixture.html
+      - name: Run enabled switch check
+        if: ${{ !cancelled() && steps.render.outcome == 'success' && steps.deps.outcome == 'success' }}
+        working-directory: tests
+        run: node enabled-check.mjs _a11y-fixture.html _disabled-fixture.html

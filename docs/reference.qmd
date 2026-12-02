@@ -15,12 +15,28 @@ format:
       high-contrast: false
 ```
 
-Options sit under `revealjs-a11y`, inside the `revealjs` format.
+Options sit under `revealjs-a11y`.
+You can set them in the `revealjs` format, as above, or at the top level of the document, `_quarto.yml` or `_metadata.yml`.
+
+## Switching the plugin off
+
+Set `enabled: false` to leave a deck as Quarto makes it.
+The plugin then adds no control, no handler and no style.
+A deck setting overrides the project setting, so you can enable the plugin for a project and turn it off on one page.
+
+```yaml
+revealjs-a11y:
+  enabled: false
+```
+
+The old form `revealjs-a11y: true` is no longer read.
+Write `revealjs-a11y: {}` or leave the key out.
 
 ## Options
 
 | Option | Default | Description |
 | --- | --- | --- |
+| `enabled` | `true` | Turns the whole plugin on or off. |
 | `skip-navigation` | `true` | A skip link for keyboard users. |
 | `focus-indicators` | `true` | Enhanced visible focus rings. |
 | `viewport-zoom` | `true` | Overrides RevealJS's viewport meta so the deck can be zoomed, as WCAG 1.4.4 requires. |
