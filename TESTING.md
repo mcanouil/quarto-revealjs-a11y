@@ -41,6 +41,7 @@ The check also makes sure that no print rule of the stylesheet reaches a deck wi
 `tests/landmarks-check.mjs` walks the tab order of the same fixture in a headless browser, because axe-core cannot see which slide an element belongs to.
 It checks that the current slide reaches its own `iframe` and its own `tabindex`-focusable widget, that no other slide is reachable, and that a slide is still reachable after the reader leaves it and comes back.
 A slide inside a vertical stack is checked as well, because the stack that holds it must stay live.
+The stack itself is not a region, and no two slide regions share a name, so axe-core has no `landmark-unique` finding to report.
 It also checks the views where every slide is legitimately on screen: a slide stays clickable in the overview, and no slide is made `inert` in the print view or the scroll view.
 A change of view while the deck is open is checked too, because reveal.js rebuilds the slides from a copy of their markup taken when the scroll view started.
 The focus is checked as well: it moves to the new slide when the reader leaves a slide with the focus inside it, and it stays where it is when a dialog outside the deck holds it.
