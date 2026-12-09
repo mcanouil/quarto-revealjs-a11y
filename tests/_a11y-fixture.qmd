@@ -27,6 +27,30 @@ Un paragraphe en français pour vérifier l'annonce de changement de langue.
 x <- c(1, 2, 3)
 ```
 
+## Tabset
+
+::: {.panel-tabset}
+
+### First tab
+
+Content of the first tab.
+
+### Second tab
+
+Content of the second tab.
+
+:::
+
+## Annotated code
+
+```r
+x <- c(1, 2, 3) # <1>
+mean(x) # <2>
+```
+
+1. Create a vector.
+2. Compute its mean.
+
 ## Embedded frame
 
 An embedded frame with no `tabindex`, which is tabbable by default.
