@@ -199,6 +199,28 @@ try {
   // The deck view: only the current slide is in the tab order.
   await openDeck();
 
+  // A vertical stack is not a region of its own: it would take the name of its
+  // first slide, and two regions would share one name (axe `landmark-unique`).
+  const regions = await page.evaluate(() =>
+    [...document.querySelectorAll(".slides section[role='region']")].map(
+      (s) => ({
+        name: s.getAttribute("aria-label"),
+        isStack: s.querySelector(":scope > section") !== null,
+      }),
+    ),
+  );
+  check(
+    regions.every((region) => !region.isStack),
+    "Deck view: a vertical stack is labelled as a region.",
+  );
+  const repeatedNames = regions
+    .map((region) => region.name)
+    .filter((name, i, names) => names.indexOf(name) !== i);
+  check(
+    repeatedNames.length === 0,
+    `Deck view: two slide regions share the name "${repeatedNames.join('", "')}".`,
+  );
+
   await goToSlide(FRAME_SLIDE);
   let stops = await tabStops("Deck view");
   check(

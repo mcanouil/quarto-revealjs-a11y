@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Give each slide region its own name. A stack of vertical slides is no longer a region, because it took the name of its first slide and axe reported `landmark-unique`.
+
 ## 0.4.0 (2026-12-02)
 
 - feat!: Add the `enabled` option, and read every option from an object. Set `revealjs-a11y: { enabled: false }` to leave a deck as Quarto makes it. The old form `revealjs-a11y: true` is no longer read, so write `revealjs-a11y: {}` or leave the key out.
