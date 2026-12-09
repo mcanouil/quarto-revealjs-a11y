@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.1 (2026-12-09)
+
 - fix: Give each slide region its own name. A stack of vertical slides is no longer a region, because it took the name of its first slide and axe reported `landmark-unique`.
 
 ## 0.4.0 (2026-12-02)

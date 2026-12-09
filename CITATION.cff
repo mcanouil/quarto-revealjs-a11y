@@ -9,5 +9,5 @@ authors:
 repository-code: "https://github.com/mcanouil/quarto-revealjs-a11y"
 url: "https://mcanouil.github.io/quarto-revealjs-a11y/"
 license: "MIT"
-date-released: "2026-12-02"
-version: 0.4.0
+date-released: "2026-12-09"
+version: 0.4.1
