@@ -1,0 +1,82 @@
+version: 1
+root: ..
+build: _samples
+output: assets/gallery
+base-path: "/quarto-revealjs-a11y"
+inputs:
+  - _samples
+  - ../_extensions/a11y
+  - _scripts/capture.sh
+  - _scripts/render-samples.sh
+  - _scripts/sync-extension.sh
+shots:
+  - name: a11y-menu-clip
+    source: _output/a11y.html
+    kind: video
+    viewport: {width: 1280, height: 720}
+    aria-label: "On the slide Reading a slide, the settings menu opens and switches high contrast on and off, then the text is enlarged from the keyboard and reset."
+    description: "The deck jumps from its title slide to the slide Reading a slide, with the slide number 3/5 at the bottom right. The slide holds a paragraph with a blue underlined link, a block quote in grey text, and a line with inline code in blue. The viewer presses the A key, and the Accessibility Settings panel opens on the right over a dimmed slide, with a close button, marked with a cross, at its top. The Display group holds the High contrast switch, the Underline links switch, which is on, and the Colour overlay list. The Typography group holds the Font size slider, the Font family list, a System fonts button, and the Line height, Letter spacing and Word spacing sliders, above the Reset All button. The viewer clicks the High contrast switch and it turns on: the link turns dark blue, the block quote text and its rule turn black, and the inline code turns black in a grey box with a border. The viewer clicks the switch again and the slide gets its colours back. The viewer presses the Escape key, the panel closes, and a blue focus ring frames the slide. The viewer then presses the plus key twice, so the text grows and the paragraph wraps into four lines, and presses the 0 key to bring the text back to its normal size."
+    steps:
+      - press: ArrowRight
+      - press: ArrowRight
+      - wait: 1000
+      - press: a
+      - wait: 1500
+      - click: '[data-setting="high-contrast"]'
+      - wait: 1800
+      - click: '[data-setting="high-contrast"]'
+      - wait: 1200
+      - press: Escape
+      - wait: 1000
+      - press: "+"
+      - wait: 700
+      - press: "+"
+      - wait: 1500
+      - press: "0"
+      - wait: 1000
+  - name: a11y-menu-poster
+    source: _output/a11y.html
+    kind: revealjs
+    target: "#/reading"
+    viewport: {width: 1280, height: 720}
+    steps:
+      - press: a
+      - wait: 1500
+  - name: a11y-high-contrast
+    source: _output/a11y.html
+    kind: revealjs
+    target: "#/reading"
+    viewport: {width: 1280, height: 720}
+    steps:
+      - press: a
+      - wait: 1000
+      - click: '[data-setting="high-contrast"]'
+      - press: Escape
+      - wait: 1000
+  - name: a11y-zoom
+    source: _output/a11y.html
+    kind: revealjs
+    target: "#/reading"
+    viewport: {width: 1280, height: 720}
+    steps:
+      - press: "+"
+      - press: "+"
+      - press: "+"
+      - press: "+"
+      - press: "+"
+      - wait: 1000
+  - name: a11y-dyslexia-font
+    source: _output/a11y-dyslexia.html
+    kind: revealjs
+    target: "#/reading"
+    viewport: {width: 1280, height: 720}
+    steps:
+      - wait: 3000
+  - name: a11y-transcript
+    source: _output/a11y.html
+    kind: revealjs
+    target: "#/controls"
+    viewport: {width: 1280, height: 720}
+    steps:
+      - press: t
+      - wait: 1000

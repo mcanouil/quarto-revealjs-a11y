@@ -1,0 +1,51 @@
+---
+title: "A11y in a deck"
+subtitle: "Every control, live"
+format:
+  revealjs:
+    theme: default
+    slide-number: true
+    controls: false
+    menu: false
+    view-distance: 10
+    output-file: a11y.html
+    revealjs-plugins:
+      - a11y
+    revealjs-a11y:
+      high-contrast: false
+      font-selection: true
+      transcript: true
+      pointer-indicator: true
+      menu:
+        enabled: true
+        shortcut: a
+        position: right
+---
+
+## Try the controls {#controls}
+
+Press <kbd>A</kbd> for the settings menu, or use the shortcuts directly.
+
+| Key | Action |
+| --- | --- |
+| <kbd>+</kbd> <kbd>-</kbd> <kbd>0</kbd> | Font size up, down, reset |
+| <kbd>T</kbd> | Transcript |
+| <kbd>P</kbd> | Pointer indicator |
+| <kbd>A</kbd> | Settings menu |
+
+## Reading a slide {#reading}
+
+Slides are read at a distance, so size and colour matter more than on a page.
+A reader can [raise the contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html), enlarge the text or pick a typeface that suits them.
+
+> Accessibility is not a feature of the slides, it is a property of the person reading them.
+
+Run `quarto render` and the controls are already there.
+
+## Links are underlined {#links}
+
+`link-highlight` underlines every [link](https://quarto.org) so colour is not the only thing distinguishing it.
+
+## Preferences persist {#persist}
+
+High contrast, font size, font family, text spacing, link highlight and the cue toggles are kept in the browser, so they survive a reload.

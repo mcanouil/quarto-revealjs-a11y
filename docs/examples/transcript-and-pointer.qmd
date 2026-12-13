@@ -98,6 +98,12 @@ The colour list offers four fixed choices.
 
 The pointer is not built for `print-pdf` output.
 
+## What it looks like
+
+The overlay lists every slide of the deck as running text.
+
+![The transcript. [Open the slide](../preview.html#/try-the-controls), then press T.](../assets/gallery/a11y-transcript.png){group="transcript" fig-alt="The transcript overlay, a white page headed Transcript with a close button at the top right, listing the title slide and then the slide Try the controls with its paragraph and table of keys." width="1280" height="720" loading="lazy"}
+
 ## Try it
 
 The [preview deck](../preview.html) sets `transcript: true` and `pointer-indicator: true`.

@@ -88,6 +88,12 @@ See [What persists](../reference.qmd#what-persists) for the full list.
 None of it reaches `print-pdf` output.
 The plugin does not build the size, family or spacing controls for that output, and the print stylesheet drops the size override as well.
 
+## What it looks like
+
+The slide below uses OpenDyslexic, one of the seven built-in families.
+
+![A dyslexia font. [Open the slide](../preview.html#/reading), then pick OpenDyslexic in the menu.](../assets/gallery/a11y-dyslexia-font.png){group="fonts" fig-alt="The same slide set in the OpenDyslexic typeface, with widely spaced letters, so the paragraph wraps into four lines." width="1280" height="720" loading="lazy"}
+
 ## Try it
 
 The [preview deck](../preview.html) enables `font-size-controls`, `font-selection` and `text-spacing`.

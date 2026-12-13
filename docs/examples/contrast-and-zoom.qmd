@@ -78,6 +78,18 @@ So a reader who switched underlines off in the panel exports a PDF with no under
 
 :::
 
+## What it looks like
+
+Both pictures show the same slide, with the plugin's default options.
+
+::: {layout-ncol=2}
+
+![High contrast. [Open the slide](../preview.html#/reading), then press A and switch it on.](../assets/gallery/a11y-high-contrast.png){group="contrast" fig-alt="The slide Reading a slide in high contrast: black text on white, a blue underlined link, a block quote with a thick black rule on its left, and inline code in a grey box with a border." width="1280" height="720" loading="lazy"}
+
+![Larger text. [Open the slide](../preview.html#/reading), then press + five times.](../assets/gallery/a11y-zoom.png){group="contrast" fig-alt="The same slide with the text enlarged to 150 per cent, so the paragraph wraps into four lines and the block quote runs down to the bottom of the slide." width="1280" height="720" loading="lazy"}
+
+:::
+
 ## Try it
 
 Open the [preview deck](../preview.html) and press <kbd>A</kbd>.
