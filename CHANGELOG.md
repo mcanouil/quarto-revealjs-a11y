@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Keep the focused skip link inside a narrow window. A theme rule on deck links moved it, so at 320 px it ran past the right edge.
+
 ## 0.4.1 (2026-12-09)
 
 - fix: Give each slide region its own name. A stack of vertical slides is no longer a region, because it took the name of its first slide and axe reported `landmark-unique`.

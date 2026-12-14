@@ -27,6 +27,7 @@ node print-fragments-check.mjs _fragments-together-fixture.html together
 node high-contrast-check.mjs _high-contrast-fixture.html
 node closed-menu-shadow-check.mjs _a11y-fixture.html
 node enabled-check.mjs _a11y-fixture.html _disabled-fixture.html
+node skip-link-check.mjs _a11y-fixture.html
 ```
 
 ## Enabled switch check
@@ -35,6 +36,12 @@ node enabled-check.mjs _a11y-fixture.html _disabled-fixture.html
 `tests/_disabled-fixture.qmd` sets `enabled: false`, so `tests/enabled-check.mjs` shows that the deck setting wins.
 The disabled deck has no plugin class, no skip link, no settings panel and no slide landmark.
 The check also makes sure that no print rule of the stylesheet reaches a deck without the plugin class.
+
+## Skip link width check
+
+`tests/skip-link-check.mjs` opens the fixture at 320 px, the width of WCAG 1.4.10, and moves the focus to the skip link with Tab.
+The focused link must keep its absolute position and sit inside the window.
+A theme rule such as `.reveal a { position: relative }` must not undo the centring of the link.
 
 ## Slide landmark keyboard check
 
