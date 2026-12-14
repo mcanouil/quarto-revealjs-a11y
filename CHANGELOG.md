@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.2 (2026-12-14)
+
 - fix: Keep the focused skip link inside a narrow window. A Reveal.js rule on every deck link moved it, so at 320 px it ran past the right edge.
 
 ## 0.4.1 (2026-12-09)
