@@ -49,7 +49,8 @@ await browser.close();
 await close();
 
 check(link.isSkipLink, "the first Tab does not focus the skip link");
-if (link.isSkipLink) {
+check(still.isSkipLink, "under reduced motion, the first Tab does not focus the skip link");
+if (link.isSkipLink && still.isSkipLink) {
   check(link.position === "absolute", `the skip link has position ${link.position}, not absolute`);
   check(
     link.left >= 0 && link.right <= WIDTH,
