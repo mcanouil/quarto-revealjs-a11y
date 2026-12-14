@@ -43,10 +43,15 @@ async function focusSkipLink(browser, url, reducedMotion) {
 
 const { url, close } = await serveDeck(target);
 const browser = await chromium.launch();
-const link = await focusSkipLink(browser, url, "no-preference");
-const still = await focusSkipLink(browser, url, "reduce");
-await browser.close();
-await close();
+let link;
+let still;
+try {
+  link = await focusSkipLink(browser, url, "no-preference");
+  still = await focusSkipLink(browser, url, "reduce");
+} finally {
+  await browser.close();
+  await close();
+}
 
 check(link.isSkipLink, "the first Tab does not focus the skip link");
 check(still.isSkipLink, "under reduced motion, the first Tab does not focus the skip link");

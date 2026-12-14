@@ -41,7 +41,7 @@ The check also makes sure that no print rule of the stylesheet reaches a deck wi
 
 `tests/skip-link-check.mjs` opens the fixture at 320 px, the width of WCAG 1.4.10, and moves the focus to the skip link with Tab.
 The focused link must keep its absolute position and sit inside the window.
-A theme rule such as `.reveal a { position: relative }` must not undo the centring of the link.
+The `.reveal a { position: relative }` rule of reveal.js (`reveal.css`) must not undo the centring of the link.
 Under reduced motion, the link must have no transition, so the rules that scope the link must also reach the reduced motion rule.
 
 ## Slide landmark keyboard check

@@ -17,8 +17,8 @@
    Skip Navigation Link
    ========================================================================= */
 
-/* The deck class outranks a theme rule such as `.reveal a { position: relative }`,
-   which would undo the centring. */
+/* The deck class outranks `.reveal a { position: relative }` of reveal.js
+   (reveal.css), which would undo the centring. */
 .revealjs-a11y > .revealjs-a11y-skip-link {
   position: absolute;
   top: -100%;
