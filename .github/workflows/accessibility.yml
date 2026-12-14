@@ -63,6 +63,11 @@ jobs:
         working-directory: tests
         run: node enabled-check.mjs _a11y-fixture.html _disabled-fixture.html
 
+      - name: Run skip link width check
+        if: ${{ !cancelled() && steps.render.outcome == 'success' && steps.deps.outcome == 'success' }}
+        working-directory: tests
+        run: node skip-link-check.mjs _a11y-fixture.html
+
       - name: Upload rendered deck
         if: always()
         uses: actions/upload-artifact@v7
