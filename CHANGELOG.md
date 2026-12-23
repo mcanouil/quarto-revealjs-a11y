@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.3 (2026-12-23)
+
 - fix: Let Quarto 2 load an extension that embeds this plugin. Quarto 2 still renders the slides without the plugin, and warns about it.
 
 ## 0.4.2 (2026-12-14)
