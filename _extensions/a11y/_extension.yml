@@ -3,6 +3,11 @@ author: Mickaël Canouil
 version: 0.4.2
 quarto-required: ">=1.11.9"
 contributes:
+  # Engine status: workaround (q2).
+  # Reason: q2 does not load an extension that contributes only Reveal.js plugins. It then refuses each extension that embeds it. With `modules`, q2 loads it, and Quarto 1 ignores the key.
+  # Upstream: not filed
+  # Remove when: q2 loads an extension that contributes only Reveal.js plugins.
+  modules: true
   revealjs-plugins:
     - name: RevealjsA11y
       script:
