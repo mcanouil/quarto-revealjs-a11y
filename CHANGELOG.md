@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Reach the links of the transcript with Tab and Shift+Tab. The focus trap of the dialog ignored them. (#62)
+
 ## 0.4.3 (2026-12-23)
 
 - fix: Let Quarto 2 load an extension that embeds this plugin. Quarto 2 still renders the slides without the plugin, and warns about it.

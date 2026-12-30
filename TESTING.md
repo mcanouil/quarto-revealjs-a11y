@@ -28,6 +28,7 @@ node high-contrast-check.mjs _high-contrast-fixture.html
 node closed-menu-shadow-check.mjs _a11y-fixture.html
 node enabled-check.mjs _a11y-fixture.html _disabled-fixture.html
 node skip-link-check.mjs _a11y-fixture.html
+node transcript-focus-check.mjs _a11y-fixture.html
 ```
 
 ## Enabled switch check
@@ -43,6 +44,13 @@ The check also makes sure that no print rule of the stylesheet reaches a deck wi
 The focused link must keep its absolute position and sit inside the window.
 The `.reveal a { position: relative }` rule of reveal.js (`reveal.css`) must not undo the centring of the link.
 Under reduced motion, the link must have no transition, so the rules that scope the link must also reach the reduced motion rule.
+
+## Transcript focus check
+
+`tests/transcript-focus-check.mjs` opens the transcript of the fixture and walks the dialog with Tab and Shift+Tab.
+Each visible link must be a stop, in both directions, and the focus must stay in the dialog.
+The check adds links to the last slide, so a link is the last element of the dialog, where the focus wraps.
+A link that is not displayed, is invisible, or has `tabindex="-1"` must not be a stop.
 
 ## Slide landmark keyboard check
 
