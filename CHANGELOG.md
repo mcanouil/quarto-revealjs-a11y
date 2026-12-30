@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.4.4 (2026-12-30)
+
 - fix: Reach the links of the transcript with Tab and Shift+Tab. The focus trap of the dialog ignored them. (#62)
 
 ## 0.4.3 (2026-12-23)
