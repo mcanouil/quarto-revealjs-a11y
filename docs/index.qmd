@@ -89,7 +89,7 @@ Press <kbd>A</kbd> for the settings menu, or use <kbd>+</kbd>, <kbd>-</kbd>, <kb
 
 The clip goes to the slide [Reading a slide](preview.html#/reading), opens the settings menu with <kbd>A</kbd>, switches high contrast on and off, closes the menu with <kbd>Esc</kbd>, then enlarges the text with <kbd>+</kbd> and resets it with <kbd>0</kbd>.
 
-{{< clip assets/gallery/a11y-menu-clip.mp4 poster=assets/gallery/a11y-menu-poster.png autoplay loop >}}
+{{< clip assets/gallery/a11y-menu-clip.mp4 autoplay loop poster=assets/gallery/a11y-menu-poster.png >}}
 
 Each picture below is one state of the same slide, and the link beside it opens that slide in the [preview deck](preview.html).
 
