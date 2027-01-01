@@ -8,6 +8,7 @@
 - fix: Announce every fragment that one step shows or hides, when several share a `fragment-index`. Only the first one was announced.
 - fix: Count the vertical slides in the slide announcement. The last slide of a deck with a vertical stack was announced with a number below the total.
 - fix: Ignore a stored local font when `font-selection` is `false`. A font picked on another deck of the same site still applied.
+- fix: Keep a stored font size between `font-size-min` and `font-size-max`. A size chosen on another deck of the same site applied as it was.
 
 ## 0.4.4 (2026-12-30)
 
