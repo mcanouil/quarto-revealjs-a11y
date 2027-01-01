@@ -1,0 +1,28 @@
+---
+title: "Invalid values"
+format:
+  revealjs:
+    revealjs-plugins:
+      - a11y
+    revealjs-a11y:
+      font-size-step: 0.5
+      menu:
+        enabled: false
+      pointer-indicator:
+        size: 5000
+        colour: not-a-colour
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "Reveal.js plugins are not loaded, quarto-dev/q2#1614"
+        check: node _checks/invalid-values-check.mjs "$EXTENSION_TEST_OUTPUT"
+    revealjs:
+      ensureFileRegexMatches:
+        -
+          - '"size":5000'
+---
+
+## Slide
+
+Text.

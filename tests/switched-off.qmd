@@ -1,0 +1,50 @@
+---
+title: "Each option off"
+format:
+  revealjs:
+    revealjs-plugins:
+      - a11y
+    revealjs-a11y:
+      skip-navigation: false
+      focus-indicators: false
+      viewport-zoom: false
+      reduced-motion: false
+      high-contrast: false
+      font-size-controls: false
+      font-selection: false
+      text-spacing: false
+      link-highlight: false
+      slide-landmarks: false
+      alt-text-warnings: false
+      announce-slide-numbers: false
+      announce-fragments: false
+      announce-language-changes: false
+      transcript: false
+      pointer-indicator: false
+      slide-menu-a11y: false
+      slide-change-cue: false
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "Reveal.js plugins are not loaded, quarto-dev/q2#1614"
+        check: node _checks/features-check.mjs "$EXTENSION_TEST_OUTPUT" off
+    revealjs:
+      ensureFileRegexMatches:
+        -
+          - '"skip-navigation":false'
+---
+
+## Text and links
+
+A [link](https://example.com).
+
+## Language change {lang="fr"}
+
+Un paragraphe.
+
+## Fragments
+
+::: {.fragment}
+First step.
+:::

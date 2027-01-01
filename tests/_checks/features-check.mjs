@@ -1,0 +1,145 @@
+import { announcements, checkDeck, has, style } from "./deck.mjs";
+
+// `on` checks a deck that sets no option, and `off` checks a deck that turns
+// each option off.
+
+const on = process.argv[3] === "on";
+
+const slideTo = (page, id) =>
+  page.evaluate((target) => {
+    const slides = [...document.querySelectorAll(".slides > section")];
+    window.Reveal.slide(slides.findIndex((slide) => slide.id === target));
+  }, id);
+
+const fontSize = (page) =>
+  page.evaluate(() => document.querySelector(".slides").style.fontSize);
+
+const RESTRICTED =
+  "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no";
+const ZOOMABLE = "width=device-width, initial-scale=1.0";
+
+await checkDeck(async ({ check, open }) => {
+  const page = await open({ viewportMeta: RESTRICTED });
+
+  check(await has(page, ".revealjs-a11y-skip-link"), on, "skip-navigation");
+  check(
+    await page.getAttribute("meta[name=viewport]", "content"),
+    on ? ZOOMABLE : RESTRICTED,
+    "viewport-zoom",
+  );
+  check(await has(page, ".slides section[role='region']"), on, "slide-landmarks");
+  check(await has(page, ".revealjs-a11y-high-contrast"), false, "high-contrast");
+  check(await has(page, ".revealjs-a11y-pointer"), false, "pointer-indicator");
+  check(
+    await has(page, ".revealjs-a11y-slide-change-indicator"),
+    on,
+    "slide-change-cue, visual",
+  );
+  check(await has(page, "[data-setting='audio-cue']"), false, "slide-change-cue, audio");
+  check(await has(page, "[data-setting='line-height']"), on, "text-spacing, line height");
+  check(
+    await has(page, "[data-setting='letter-spacing']"),
+    on,
+    "text-spacing, letter spacing",
+  );
+  check(await has(page, "[data-setting='word-spacing']"), on, "text-spacing, word spacing");
+  check(
+    await page.$$eval("[data-setting='font-family'] option", (options) =>
+      options.map((option) => option.textContent),
+    ),
+    on
+      ? [
+          "Default",
+          "System Sans",
+          "System Serif",
+          "System Mono",
+          "Atkinson Hyperlegible",
+          "Lexend",
+          "OpenDyslexic",
+        ]
+      : [],
+    "font-selection",
+  );
+
+  check(
+    await announcements(page, () => slideTo(page, "text-and-links")),
+    on ? ["Slide 2 of 12: Text and links"] : [],
+    "announce-slide-numbers",
+  );
+  check(
+    await style(page, "#text-and-links a", "text-decoration-line"),
+    on ? "underline" : "none",
+    "link-highlight",
+  );
+  await page.keyboard.press("Tab");
+  await page.focus("#text-and-links a");
+  check(
+    (await style(page, "#text-and-links a", "outline-width")) === "3px",
+    on,
+    "focus-indicators",
+  );
+  check(
+    (await announcements(page, () => slideTo(page, "language-change"))).filter((text) =>
+      text.startsWith("Language"),
+    ),
+    on ? ["Language: French"] : [],
+    "announce-language-changes",
+  );
+  await announcements(page, () => slideTo(page, "fragments"));
+  check(
+    await announcements(page, () => page.evaluate(() => window.Reveal.nextFragment())),
+    on ? ["First step."] : [],
+    "announce-fragments, shown",
+  );
+  check(
+    await announcements(page, () => page.evaluate(() => window.Reveal.prevFragment())),
+    on ? ["Hidden: First step."] : [],
+    "announce-fragments, hidden",
+  );
+
+  await page.keyboard.press("Equal");
+  check(await fontSize(page), on ? "110%" : "", "font-size-controls, +");
+  await page.keyboard.press("0");
+  check(await fontSize(page), on ? "100%" : "", "font-size-controls, 0");
+  await page.keyboard.press("Minus");
+  check(await fontSize(page), on ? "90%" : "", "font-size-controls, -");
+
+  check(
+    await page.evaluate(() => document.querySelector(".slide-menu-wrapper").inert),
+    on,
+    "slide-menu-a11y",
+  );
+  check(
+    await page.getAttribute("nav.slide-menu", "aria-label"),
+    on ? "Slide navigation menu" : null,
+    "slide-menu-a11y, label",
+  );
+
+  await page.keyboard.press("t");
+  check(
+    await page.$$eval(".revealjs-a11y-transcript h2", (titles) =>
+      titles.slice(0, 2).map((title) => title.textContent),
+    ),
+    on ? ["Accessibility fixture", "Text and links"] : [],
+    "transcript",
+  );
+
+  const calm = await open({ query: "?transition=fade", reducedMotion: "reduce" });
+  check(
+    await calm.evaluate(() => window.Reveal.getConfig().transition),
+    on ? "none" : "fade",
+    "reduced-motion",
+  );
+
+  const printed = await open({ query: "?print-pdf" });
+  check(await has(printed, ".slides .transcript"), false, "transcript, print");
+  const chosen = await open({
+    query: "?print-pdf",
+    stored: { "transcript-print": "true" },
+  });
+  check(
+    await has(chosen, ".slides .transcript"),
+    on,
+    "transcript, print chosen by the reader",
+  );
+});

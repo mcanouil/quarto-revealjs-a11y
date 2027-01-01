@@ -6,8 +6,23 @@ format:
       output: json
     revealjs-plugins:
       - a11y
-    revealjs-a11y:
-      alt-text-warnings: false
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "Reveal.js plugins are not loaded, quarto-dev/q2#1614"
+        check: |
+          status=0
+          for run in "features-check.mjs" "axe-check.mjs" "landmarks-check.mjs" "closed-menu-shadow-check.mjs" "skip-link-check.mjs" "transcript-focus-check.mjs"; do
+            node "_checks/${run}" "${EXTENSION_TEST_OUTPUT}" on || status=1
+          done
+          exit "${status}"
+    revealjs:
+      ensureFileRegexMatches:
+        -
+          - 'a11y\.css'
+          - 'a11y\.js'
+          - 'plugins: \[[^\]]*RevealjsA11y'
 ---
 
 ## Text and links
@@ -20,6 +35,12 @@ A slide with a paragraph and a [labelled link](https://example.com).
 ## Language change {lang="fr"}
 
 Un paragraphe en français pour vérifier l'annonce de changement de langue.
+
+## Fragments
+
+::: {.fragment}
+First step.
+:::
 
 ## Code
 
@@ -67,8 +88,6 @@ A widget that is focusable only through `tabindex`.
 <div id="fixture-widget" tabindex="0">A focusable widget.</div>
 ```
 
-<!-- A level-1 heading is how reveal.js builds a vertical stack. -->
-<!-- markdownlint-disable-next-line MD025 -->
 # Vertical stack
 
 ## First vertical slide

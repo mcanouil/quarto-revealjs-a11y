@@ -1,0 +1,30 @@
+---
+title: "Fragments together fixture"
+format:
+  revealjs:
+    pdf-separate-fragments: false
+    revealjs-plugins:
+      - a11y
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "Reveal.js plugins are not loaded, quarto-dev/q2#1614"
+        check: node _checks/print-fragments-check.mjs "$EXTENSION_TEST_OUTPUT" together
+    revealjs:
+      ensureFileRegexMatches:
+        -
+          - 'plugins: \[[^\]]*RevealjsA11y'
+---
+
+## Build up
+
+The slide body, which the one page shows.
+
+::: {.fragment}
+The first step.
+:::
+
+::: {.fragment}
+The second step.
+:::

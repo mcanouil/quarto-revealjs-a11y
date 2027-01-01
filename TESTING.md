@@ -4,57 +4,54 @@ This extension builds custom ARIA semantics, keyboard handling, and screen-reade
 Automated tooling catches structural regressions, but screen-reader behaviour must be verified by hand.
 Run both before a release.
 
-## Automated check
+## Automated checks
 
-The `Accessibility` GitHub Actions workflow renders `tests/_a11y-fixture.qmd` and gates on its accessibility.
-The fixture enables Quarto's built-in axe-core check (`axe: {output: json}`), which scans every slide and logs the result as JSON.
-`tests/axe-check.mjs` serves the rendered deck over HTTP (axe-core is an ES module the browser refuses to load from `file://`), captures that JSON in a headless browser, and fails the build on serious or critical violations.
+The `Test` GitHub Actions workflow runs the extension test framework on the decks in `tests/`.
+Each deck sets the options that it needs, and its front matter names the scripts of `tests/_checks/` that open the rendered deck in a headless browser.
+The scripts serve the deck over HTTP, because axe-core is an ES module that the browser refuses to load from `file://`.
 
-The fixture is a deliberately clean deck; `example.qmd` is not used because it intentionally ships a missing-alt image (to demonstrate `alt-text-warnings`).
-The `_` prefix keeps the fixture out of the release render, and `tests/_quarto.yml` copies the extension into `tests/` for the render and removes it afterwards.
-
-Run it locally:
+Run the tests from the root of the repository:
 
 ```bash
-quarto render tests
-cd tests
-npm install
-npx playwright install --with-deps chromium
-node axe-check.mjs _a11y-fixture.html
-node landmarks-check.mjs _a11y-fixture.html
-node print-fragments-check.mjs _fragments-fixture.html separated
-node print-fragments-check.mjs _fragments-together-fixture.html together
-node high-contrast-check.mjs _high-contrast-fixture.html
-node closed-menu-shadow-check.mjs _a11y-fixture.html
-node enabled-check.mjs _a11y-fixture.html _disabled-fixture.html
-node skip-link-check.mjs _a11y-fixture.html
-node transcript-focus-check.mjs _a11y-fixture.html
+npm ci --prefix tests
+npx --prefix tests playwright install --with-deps chromium
+quarto pandoc lua tests/_extensions/mcanouil/extension-test/run.lua
 ```
 
-## Enabled switch check
+To run one deck, add `--filter` and its name, such as `--filter options`.
 
-`tests/_quarto.yml` sets `revealjs-a11y: { enabled: true }` for the project.
-`tests/_disabled-fixture.qmd` sets `enabled: false`, so `tests/enabled-check.mjs` shows that the deck setting wins.
-The disabled deck has no plugin class, no skip link, no settings panel and no slide landmark.
-The check also makes sure that no print rule of the stylesheet reaches a deck without the plugin class.
+| Deck | What it checks |
+| --- | --- |
+| `defaults.qmd` | A deck that sets no option: each feature that is on, axe-core, the keyboard order, the settings panel, the skip link, and the transcript. |
+| `switched-off.qmd` | The same features, with each option off. |
+| `options.qmd` | The values that a deck can set, the print view, and the choices that the plugin stores for the reader. |
+| `features-off.qmd` | The objects that turn a feature off, and a transcript written by hand. |
+| `invalid-values.qmd` | The limits and the fallback values. |
+| `enabled-off/deck.qmd` | A deck that turns the plugin off against `_metadata.yml`. |
+| `high-contrast.qmd` | The colours of the panel, the transcript, and the pointer in high contrast. |
+| `fragments-separate.qmd`, `fragments-together.qmd` | The pages of a printed deck with fragments. |
+
+`defaults.qmd` turns on the axe-core check of Quarto (`axe: {output: json}`), which scans every slide and logs the result as JSON.
+The test fails on a serious or critical violation.
+`example.qmd` is not used for this, because it ships an image without alternative text to show `alt-text-warnings`.
 
 ## Skip link width check
 
-`tests/skip-link-check.mjs` opens the fixture at 320 px, the width of WCAG 1.4.10, and moves the focus to the skip link with Tab.
+`tests/_checks/skip-link-check.mjs` opens the deck at 320 px, the width of WCAG 1.4.10, and moves the focus to the skip link with Tab.
 The focused link must keep its absolute position and sit inside the window.
 The `.reveal a { position: relative }` rule of reveal.js (`reveal.css`) must not undo the centring of the link.
 Under reduced motion, the link must have no transition, so the rules that scope the link must also reach the reduced motion rule.
 
 ## Transcript focus check
 
-`tests/transcript-focus-check.mjs` opens the transcript of the fixture and walks the dialog with Tab and Shift+Tab.
+`tests/_checks/transcript-focus-check.mjs` opens the transcript of the deck and walks the dialog with Tab and Shift+Tab.
 Each visible link must be a stop, in both directions, and the focus must stay in the dialog.
 The check adds links to the last slide, so a link is the last element of the dialog, where the focus wraps.
 A link that is not displayed, is invisible, or has `tabindex="-1"` must not be a stop.
 
 ## Slide landmark keyboard check
 
-`tests/landmarks-check.mjs` walks the tab order of the same fixture in a headless browser, because axe-core cannot see which slide an element belongs to.
+`tests/_checks/landmarks-check.mjs` walks the tab order of the same deck in a headless browser, because axe-core cannot see which slide an element belongs to.
 It checks that the current slide reaches its own `iframe` and its own `tabindex`-focusable widget, that no other slide is reachable, and that a slide is still reachable after the reader leaves it and comes back.
 A slide inside a vertical stack is checked as well, because the stack that holds it must stay live.
 The stack itself is not a region, and no two slide regions share a name, so axe-core has no `landmark-unique` finding to report.
