@@ -321,7 +321,7 @@ window.RevealjsA11y =
       if (!Array.isArray(merged.fontFamilies)) {
         merged.fontFamilies = DEFAULT_CONFIG.fontFamilies;
       }
-      merged.fontSizeStep = Math.max(1, merged.fontSizeStep || DEFAULT_CONFIG.fontSizeStep);
+      merged.fontSizeStep = Math.max(1, merged.fontSizeStep ?? DEFAULT_CONFIG.fontSizeStep);
       return merged;
     }
 
