@@ -1,4 +1,4 @@
-import { checkDeck, has, style } from "./deck.mjs";
+import { checkDeck, fontSize, has, style } from "./deck.mjs";
 
 const keepWarnings = () => {
   window.warnings = [];
@@ -10,7 +10,9 @@ const keepWarnings = () => {
 };
 
 await checkDeck(async ({ check, open }) => {
-  const page = await open({ init: keepWarnings });
+  const page = await open({
+    prepare: (page) => page.addInitScript(keepWarnings),
+  });
   check(
     await page.evaluate(() =>
       window.warnings.filter((text) => text.startsWith("[revealjs-a11y]")),
@@ -34,10 +36,6 @@ await checkDeck(async ({ check, open }) => {
   );
 
   await page.keyboard.press("Equal");
-  check(
-    await page.evaluate(() => document.querySelector(".slides").style.fontSize),
-    "101%",
-    "font-size-step: raised to 1",
-  );
+  check(await fontSize(page), "101%", "font-size-step: raised to 1");
   check(await has(page, "#revealjs-a11y-menu"), false, "menu: no settings panel");
 });

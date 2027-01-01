@@ -13,8 +13,8 @@ _quarto:
         q2: "Reveal.js plugins are not loaded, quarto-dev/q2#1614"
         check: |
           status=0
-          for run in "features-check.mjs" "axe-check.mjs" "landmarks-check.mjs" "closed-menu-shadow-check.mjs" "skip-link-check.mjs" "transcript-focus-check.mjs"; do
-            node "_checks/${run}" "${EXTENSION_TEST_OUTPUT}" on || status=1
+          for name in features axe landmarks closed-menu-shadow skip-link transcript-focus; do
+            node "_checks/${name}-check.mjs" "${EXTENSION_TEST_OUTPUT}" || status=1
           done
           exit "${status}"
     revealjs:

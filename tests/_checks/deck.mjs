@@ -24,41 +24,18 @@ export async function checkDeck(run) {
     console.log(`${passed ? "ok" : "not ok"} - ${name}${detail}`);
   };
 
-  const open = async ({ query = "", stored = {}, init, viewportMeta, ...options } = {}) => {
+  const open = async ({ query = "", stored = {}, prepare, ...options } = {}) => {
     const context = await browser.newContext({ locale: "en-GB", ...options });
     const page = await context.newPage();
     page.on("pageerror", (error) => check(error.message, null, "no page error"));
+    // Only axe-check.mjs reads the scan, which changes `inert` while it runs.
+    await page.route("**/quarto-axe/**", (route) => route.abort());
     await page.addInitScript((entries) => {
-      if (sessionStorage.getItem("seeded")) return;
-      sessionStorage.setItem("seeded", "true");
       for (const [key, value] of Object.entries(entries)) {
         localStorage.setItem(`revealjs-a11y-${key}`, value);
       }
     }, stored);
-    await page.addInitScript(() => {
-      window.announced = [];
-      document.addEventListener("DOMContentLoaded", () => {
-        new MutationObserver(() => {
-          const text = document.querySelector(".revealjs-a11y-status")?.textContent;
-          if (text && text !== window.announced.at(-1)) window.announced.push(text);
-        }).observe(document.body, {
-          childList: true,
-          characterData: true,
-          subtree: true,
-        });
-      });
-    });
-    if (init) await page.addInitScript(init);
-    if (viewportMeta) {
-      await page.route(url + query, async (route) => {
-        const response = await route.fetch();
-        const body = (await response.text()).replace(
-          /(<meta name="viewport" content=")[^"]*/,
-          `$1${viewportMeta}`,
-        );
-        await route.fulfill({ response, body });
-      });
-    }
+    await prepare?.(page);
     await page.goto(url + query);
     await page.waitForFunction(() => window.Reveal?.isReady?.());
     if (query.includes("print-pdf")) {
@@ -79,13 +56,39 @@ export async function checkDeck(run) {
   }
 }
 
-/** @returns {Promise<string[]>} What the plugin announces while `act` runs. */
+const QUIET_MS = 500;
+
+/**
+ * What the plugin announces while `act` runs, and until it stays quiet.
+ *
+ * @returns {Promise<string[]>}
+ */
 export async function announcements(page, act) {
   await page.evaluate(() => {
     window.announced = [];
+    window.announcedAt = performance.now();
+    window.announcedObserver?.disconnect();
+    window.announcedObserver = new MutationObserver(() => {
+      const text = document.querySelector(".revealjs-a11y-status")?.textContent;
+      if (text && text !== window.announced.at(-1)) {
+        window.announced.push(text);
+        window.announcedAt = performance.now();
+      }
+    });
+    window.announcedObserver.observe(document.body, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
   });
   await act();
-  await page.waitForTimeout(700);
+  await page.evaluate(() => {
+    window.announcedAt = performance.now();
+  });
+  await page.waitForFunction(
+    (quiet) => performance.now() - window.announcedAt > quiet,
+    QUIET_MS,
+  );
   return page.evaluate(() => window.announced);
 }
 
@@ -120,4 +123,16 @@ export function style(page, selector, property) {
       getComputedStyle(document.querySelector(target)).getPropertyValue(name),
     [selector, property],
   );
+}
+
+/** @returns {Promise<string[]>} The text of each element. */
+export function texts(page, selector) {
+  return page.$$eval(selector, (elements) =>
+    elements.map((element) => element.textContent.trim()),
+  );
+}
+
+/** @returns {Promise<string>} The font size that the plugin sets on the slides. */
+export function fontSize(page) {
+  return page.evaluate(() => document.querySelector(".slides").style.fontSize);
 }

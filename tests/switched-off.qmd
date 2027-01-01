@@ -39,6 +39,8 @@ _quarto:
 
 A [link](https://example.com).
 
+![](pixel.png)
+
 ## Language change {lang="fr"}
 
 Un paragraphe.

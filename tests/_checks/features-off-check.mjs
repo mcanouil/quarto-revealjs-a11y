@@ -1,4 +1,4 @@
-import { checkDeck, has, style } from "./deck.mjs";
+import { checkDeck, has, style, texts } from "./deck.mjs";
 
 const countTones = () => {
   window.tones = 0;
@@ -10,7 +10,7 @@ const countTones = () => {
 };
 
 await checkDeck(async ({ check, open }) => {
-  const page = await open({ init: countTones });
+  const page = await open({ prepare: (page) => page.addInitScript(countTones) });
   check(await has(page, "#revealjs-a11y-menu"), false, "menu: no settings panel");
   check(await has(page, ".revealjs-a11y-pointer"), false, "pointer-indicator: no pointer");
   check(
@@ -33,9 +33,7 @@ await checkDeck(async ({ check, open }) => {
 
   const printed = await open({ query: "?print-pdf" });
   check(
-    await printed.$$eval(".slides .transcript", (items) =>
-      items.map((item) => item.textContent.trim()),
-    ),
+    await texts(printed, ".slides .transcript"),
     ["Written by hand."],
     "print: only the transcript written by hand",
   );

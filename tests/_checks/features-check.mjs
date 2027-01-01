@@ -1,9 +1,9 @@
-import { announcements, checkDeck, has, style } from "./deck.mjs";
+import { announcements, checkDeck, fontSize, has, style, texts } from "./deck.mjs";
 
-// `on` checks a deck that sets no option, and `off` checks a deck that turns
-// each option off.
+// Checks a deck that sets no option, or, with `off`, a deck that turns each
+// option off.
 
-const on = process.argv[3] === "on";
+const on = process.argv[3] !== "off";
 
 const slideTo = (page, id) =>
   page.evaluate((target) => {
@@ -11,15 +11,22 @@ const slideTo = (page, id) =>
     window.Reveal.slide(slides.findIndex((slide) => slide.id === target));
   }, id);
 
-const fontSize = (page) =>
-  page.evaluate(() => document.querySelector(".slides").style.fontSize);
-
 const RESTRICTED =
   "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no";
 const ZOOMABLE = "width=device-width, initial-scale=1.0";
 
+const restrictZoom = (page) =>
+  page.route("**/*.html", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      /(<meta name="viewport" content=")[^"]*/,
+      `$1${RESTRICTED}`,
+    );
+    await route.fulfill({ response, body });
+  });
+
 await checkDeck(async ({ check, open }) => {
-  const page = await open({ viewportMeta: RESTRICTED });
+  const page = await open({ prepare: restrictZoom });
 
   check(await has(page, ".revealjs-a11y-skip-link"), on, "skip-navigation");
   check(
@@ -44,9 +51,7 @@ await checkDeck(async ({ check, open }) => {
   );
   check(await has(page, "[data-setting='word-spacing']"), on, "text-spacing, word spacing");
   check(
-    await page.$$eval("[data-setting='font-family'] option", (options) =>
-      options.map((option) => option.textContent),
-    ),
+    await texts(page, "[data-setting='font-family'] option"),
     on
       ? [
           "Default",
@@ -66,6 +71,7 @@ await checkDeck(async ({ check, open }) => {
     on ? ["Slide 2 of 12: Text and links"] : [],
     "announce-slide-numbers",
   );
+  check(await has(page, ".revealjs-a11y-missing-alt"), false, "alt-text-warnings");
   check(
     await style(page, "#text-and-links a", "text-decoration-line"),
     on ? "underline" : "none",
@@ -124,9 +130,7 @@ await checkDeck(async ({ check, open }) => {
 
   await page.keyboard.press("t");
   check(
-    await page.$$eval(".revealjs-a11y-transcript h2", (titles) =>
-      titles.slice(0, 2).map((title) => title.textContent),
-    ),
+    (await texts(page, ".revealjs-a11y-transcript h2")).slice(0, 2),
     on ? ["Accessibility fixture", "Text and links"] : [],
     "transcript",
   );

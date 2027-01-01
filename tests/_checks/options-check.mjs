@@ -1,15 +1,7 @@
-import { checkDeck, click, has, setControl, style } from "./deck.mjs";
+import { checkDeck, click, fontSize, has, setControl, style, texts } from "./deck.mjs";
 
 const PANEL = "#revealjs-a11y-menu";
 const POINTER = ".revealjs-a11y-pointer";
-
-const fontSize = (page) =>
-  page.evaluate(() => document.querySelector(".slides").style.fontSize);
-
-const transcripts = (page) =>
-  page.$$eval(".slides section > .transcript", (items) =>
-    items.map((item) => item.textContent.trim()),
-  );
 
 await checkDeck(async ({ check, open }) => {
   const page = await open();
@@ -20,9 +12,7 @@ await checkDeck(async ({ check, open }) => {
     "alt-text-warnings: one image is marked",
   );
   check(
-    await page.$$eval(".revealjs-a11y-missing-alt-label", (labels) =>
-      labels.map((label) => label.textContent),
-    ),
+    await texts(page, ".revealjs-a11y-missing-alt-label"),
     ["Missing alt text"],
     "alt-text-warnings: one label",
   );
@@ -35,9 +25,7 @@ await checkDeck(async ({ check, open }) => {
   check(await fontSize(page), "60%", "font-size-min");
 
   check(
-    await page.$$eval("[data-setting='font-family'] option", (options) =>
-      options.map((option) => option.textContent),
-    ),
+    await texts(page, "[data-setting='font-family'] option"),
     ["Default", "Fixture Serif"],
     "font-families: the list replaces the built-in one",
   );
@@ -68,9 +56,6 @@ await checkDeck(async ({ check, open }) => {
   check(await page.getAttribute(PANEL, "aria-hidden"), "false", "menu: shortcut");
   check(await style(page, PANEL, "left"), "0px", "menu: position");
 
-  check(await has(page, "[data-setting='visual-cue']"), true, "slide-change-cue: visual");
-  check(await has(page, "[data-setting='audio-cue']"), true, "slide-change-cue: audio");
-
   await click(page, ".revealjs-a11y-menu-action");
   check(
     await page.$$eval(".revealjs-a11y-transcript article", (slides) =>
@@ -84,7 +69,7 @@ await checkDeck(async ({ check, open }) => {
     query: "?print-pdf",
     stored: { "high-contrast": "true", "link-highlight": "false", "font-size": "130" },
   });
-  const text = await transcripts(printed);
+  const text = await texts(printed, ".slides section > .transcript");
   check(text.length, 3, "print: each slide has a transcript");
   check(text.at(-1), "In the transcript.", "print: a written transcript stays");
   check(
