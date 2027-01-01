@@ -110,7 +110,8 @@ These run in `print-pdf`:
   The stored reader choice still applies, unlike high contrast.
 - The slide landmarks, which label each slide.
 - The alt text warnings, on the current slide only.
-- The transcript, when `transcript` is enabled and either `transcript.print` or the reader's stored **Print transcript** choice is on.
+- The transcript, when `transcript` is enabled and its print is on.
+  The **Print transcript** choice of the reader wins over `transcript.print`, on or off.
   With `transcript: false` the plugin generates nothing, whatever the reader stored.
 - The fragment pages, when `pdf-separate-fragments` is on.
   RevealJS builds those, and the plugin leaves them alone.

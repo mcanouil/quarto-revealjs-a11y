@@ -8,6 +8,12 @@
 - fix: Ignore a stored local font when `font-selection` is `false`. A font picked on another deck of the same site still applied. (#68)
 - fix: Keep a stored font size between `font-size-min` and `font-size-max`. A size chosen on another deck of the same site applied as it was. (#68)
 - fix: Raise `font-size-step: 0` to 1, as for every other value below 1. It gave the default step of 10. (#68)
+- fix: Announce every fragment that one step shows or hides, when several share a `fragment-index`. Only the first one was announced.
+- fix: Count the vertical slides in the slide announcement. The last slide of a deck with a vertical stack was announced with a number below the total.
+- fix: Ignore a stored local font when `font-selection` is `false`. A font picked on another deck of the same site still applied.
+- fix: Keep a stored font size between `font-size-min` and `font-size-max`. A size chosen on another deck of the same site applied as it was.
+- fix: Raise `font-size-step: 0` to 1, as for every other value below 1. It gave the default step of 10.
+- fix: Let the **Print transcript** switch turn off the transcript of a deck that sets `transcript.print: true`. The switch said that the transcript was excluded, and it was still printed.
 
 ## 0.4.4 (2026-12-30)
 
