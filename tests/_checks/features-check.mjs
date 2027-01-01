@@ -115,6 +115,17 @@ await checkDeck(async ({ check, open }) => {
       step.map((text) => `Hidden: ${text}`),
       "announce-fragments, two hidden together",
     );
+    const last = () => {
+      const { h } = window.Reveal.getIndices(
+        window.Reveal.getSlides().at(-1),
+      );
+      window.Reveal.slide(h, 2);
+    };
+    check(
+      (await announcements(page, () => page.evaluate(last)))[0],
+      "Slide 12 of 12, sub-slide 3: Second vertical slide",
+      "announce-slide-numbers, the last slide of a vertical stack",
+    );
   }
 
   check(

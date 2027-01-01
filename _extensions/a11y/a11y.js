@@ -920,7 +920,7 @@ window.RevealjsA11y =
       const title = heading ? heading.textContent.trim() : "";
 
       const total = deck.getTotalSlides();
-      let message = "Slide " + (indices.h + 1) + " of " + total;
+      let message = "Slide " + (deck.getSlidePastCount(slide) + 1) + " of " + total;
       if (indices.v > 0) {
         message += ", sub-slide " + (indices.v + 1);
       }
