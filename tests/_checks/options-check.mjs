@@ -65,6 +65,14 @@ await checkDeck(async ({ check, open }) => {
     "transcript: a written one replaces the slide",
   );
 
+  const resized = await open({ stored: { "font-size": "180" } });
+  check(await fontSize(resized), "130%", "font-size-max: a stored size");
+  check(
+    await resized.evaluate(() => localStorage.getItem("revealjs-a11y-font-size")),
+    "180",
+    "font-size-max: the choice of the reader stays stored for other decks",
+  );
+
   const printed = await open({
     query: "?print-pdf",
     stored: { "high-contrast": "true", "link-highlight": "false", "font-size": "130" },

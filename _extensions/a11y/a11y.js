@@ -321,7 +321,7 @@ window.RevealjsA11y =
       if (!Array.isArray(merged.fontFamilies)) {
         merged.fontFamilies = DEFAULT_CONFIG.fontFamilies;
       }
-      merged.fontSizeStep = Math.max(1, merged.fontSizeStep || DEFAULT_CONFIG.fontSizeStep);
+      merged.fontSizeStep = Math.max(1, merged.fontSizeStep ?? DEFAULT_CONFIG.fontSizeStep);
       return merged;
     }
 
@@ -490,15 +490,16 @@ window.RevealjsA11y =
       if (container) {
         container.style.fontSize = currentFontSize + "%";
       }
-      storageSet("font-size", String(currentFontSize));
+    }
+
+    function clampFontSize(value) {
+      return Math.max(config.fontSizeMin, Math.min(config.fontSizeMax, value));
     }
 
     function setFontSize(value) {
-      currentFontSize = Math.max(
-        config.fontSizeMin,
-        Math.min(config.fontSizeMax, value),
-      );
+      currentFontSize = clampFontSize(value);
       applyFontSize();
+      storageSet("font-size", String(currentFontSize));
       announceStatus("Font size: " + currentFontSize + "%");
       syncMenuState();
     }
@@ -510,6 +511,7 @@ window.RevealjsA11y =
     function resetFontSize() {
       currentFontSize = 100;
       applyFontSize();
+      storageSet("font-size", String(currentFontSize));
       announceStatus("Font size reset to default");
       syncMenuState();
     }
@@ -517,7 +519,7 @@ window.RevealjsA11y =
     function setupFontSizeControls() {
       const stored = storageGet("font-size");
       if (stored) {
-        currentFontSize = parseInt(stored, 10) || 100;
+        currentFontSize = clampFontSize(parseInt(stored, 10) || 100);
         applyFontSize();
       }
 
@@ -2759,7 +2761,11 @@ window.RevealjsA11y =
           // Restore local font if one was previously selected.
           const storedLocalFont = storageGet("local-font");
           const storedFamilyIdx = storageGet("font-family");
-          if (storedLocalFont && storedFamilyIdx === "-1") {
+          if (
+            config.fontSelection &&
+            storedLocalFont &&
+            storedFamilyIdx === "-1"
+          ) {
             applyLocalFont(storedLocalFont);
           }
 

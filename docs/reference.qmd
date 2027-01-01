@@ -88,6 +88,8 @@ The menu and pointer shortcuts are configurable: give one letter or one digit.
 ## What persists
 
 These are kept in `localStorage`, so a reader sets them once: high contrast, font size, font family, line height, letter spacing, word spacing, link highlight, the colour overlay, the visual and audio cue toggles, whether the pointer indicator is on, its size and colour, and whether the transcript is printed.
+The decks of a site share these choices.
+A deck ignores the stored choice of a control that it turns off, and keeps a stored font size between `font-size-min` and `font-size-max`.
 
 ## Printing
 
