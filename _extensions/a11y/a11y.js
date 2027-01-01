@@ -939,22 +939,19 @@ window.RevealjsA11y =
     // Fragment Announcements
     // =========================================================================
 
+    function announceFragments(event, prefix) {
+      event.fragments.forEach((fragment) => {
+        const text = fragment.textContent.trim();
+        if (text) announceStatus(prefix + text);
+      });
+    }
+
     function announceFragmentShown(event) {
-      const fragment = event.fragment;
-      if (!fragment) return;
-      const text = fragment.textContent.trim();
-      if (text) {
-        announceStatus(text);
-      }
+      announceFragments(event, "");
     }
 
     function announceFragmentHidden(event) {
-      const fragment = event.fragment;
-      if (!fragment) return;
-      const text = fragment.textContent.trim();
-      if (text) {
-        announceStatus("Hidden: " + text);
-      }
+      announceFragments(event, "Hidden: ");
     }
 
     function setupFragmentAnnouncements() {

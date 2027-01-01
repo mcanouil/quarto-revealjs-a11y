@@ -38,8 +38,16 @@ Un paragraphe en français pour vérifier l'annonce de changement de langue.
 
 ## Fragments
 
-::: {.fragment}
+::: {.fragment fragment-index=1}
 First step.
+:::
+
+::: {.fragment fragment-index=2}
+Second step, first part.
+:::
+
+::: {.fragment fragment-index=2}
+Second step, second part.
 :::
 
 ## Code

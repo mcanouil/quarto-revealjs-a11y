@@ -3,6 +3,7 @@
 ## Unreleased
 
 - fix: Start the deck when a `shortcut` is an unquoted digit, such as `shortcut: 5`, or when `font-families` is not a list. The plugin stopped with an error, and the slides never appeared. (#66)
+- fix: Announce every fragment that one step shows or hides, when several share a `fragment-index`. Only the first one was announced.
 
 ## 0.4.4 (2026-12-30)
 

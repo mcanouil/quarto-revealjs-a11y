@@ -102,6 +102,20 @@ await checkDeck(async ({ check, open }) => {
     on ? ["Hidden: First step."] : [],
     "announce-fragments, hidden",
   );
+  if (on) {
+    const step = ["Second step, first part.", "Second step, second part."];
+    await announcements(page, () => page.evaluate(() => window.Reveal.nextFragment()));
+    check(
+      await announcements(page, () => page.evaluate(() => window.Reveal.nextFragment())),
+      step,
+      "announce-fragments, two shown together",
+    );
+    check(
+      await announcements(page, () => page.evaluate(() => window.Reveal.prevFragment())),
+      step.map((text) => `Hidden: ${text}`),
+      "announce-fragments, two hidden together",
+    );
+  }
 
   check(
     await page.$$eval("[data-setting='font-size']", (ranges) =>
