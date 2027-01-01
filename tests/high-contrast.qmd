@@ -11,8 +11,17 @@ format:
       - a11y
     revealjs-a11y:
       high-contrast: true
-      alt-text-warnings: false
       pointer-indicator: true
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "Reveal.js plugins are not loaded, quarto-dev/q2#1614"
+        check: node _checks/high-contrast-check.mjs "$EXTENSION_TEST_OUTPUT"
+    revealjs:
+      ensureFileRegexMatches:
+        -
+          - '"high-contrast":true'
 ---
 
 ## A slide

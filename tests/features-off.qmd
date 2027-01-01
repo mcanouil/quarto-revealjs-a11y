@@ -1,0 +1,35 @@
+---
+title: "Objects that turn features off"
+format:
+  revealjs:
+    revealjs-plugins:
+      - a11y
+    revealjs-a11y:
+      menu: false
+      pointer-indicator:
+        enabled: false
+      slide-change-cue:
+        visual: false
+        audio: true
+      transcript:
+        enabled: false
+        print: true
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "Reveal.js plugins are not loaded, quarto-dev/q2#1614"
+        check: node _checks/features-off-check.mjs "$EXTENSION_TEST_OUTPUT"
+    revealjs:
+      ensureFileRegexMatches:
+        -
+          - '"menu":false'
+---
+
+## Image
+
+![](pixel.png)
+
+::: {.transcript}
+Written by hand.
+:::

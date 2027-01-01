@@ -1,0 +1,52 @@
+---
+title: "Options"
+format:
+  revealjs:
+    revealjs-plugins:
+      - a11y
+    revealjs-a11y:
+      alt-text-warnings: true
+      font-families:
+        - name: Default
+          value: ""
+        - name: Fixture Serif
+          value: "'Fixture Serif', serif"
+          url: "data:text/css,"
+      font-size-step: 20
+      font-size-min: 60
+      font-size-max: 130
+      menu:
+        shortcut: x
+        position: left
+      pointer-indicator:
+        size: 120
+        color: "rgb(1, 2, 3)"
+        shortcut: y
+      slide-change-cue: true
+      transcript:
+        print: true
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "Reveal.js plugins are not loaded, quarto-dev/q2#1614"
+        check: node _checks/options-check.mjs "$EXTENSION_TEST_OUTPUT" && node _checks/preferences-check.mjs "$EXTENSION_TEST_OUTPUT"
+    revealjs:
+      ensureFileRegexMatches:
+        -
+          - '"font-size-step":20'
+---
+
+## Images
+
+![](pixel.png)
+
+[![](pixel.png){alt="A pixel"}](https://example.com)
+
+## Written transcript
+
+On the slide.
+
+::: {.transcript}
+In the transcript.
+:::

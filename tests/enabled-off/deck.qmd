@@ -1,0 +1,23 @@
+---
+title: "A deck that turns the plugin off"
+format:
+  revealjs:
+    revealjs-plugins:
+      - a11y
+revealjs-a11y:
+  enabled: false
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "Reveal.js plugins are not loaded, quarto-dev/q2#1614"
+        check: node _checks/enabled-off-check.mjs "$EXTENSION_TEST_OUTPUT"
+    revealjs:
+      ensureFileRegexMatches:
+        -
+          - '"enabled":false'
+---
+
+## Slide
+
+Text.
