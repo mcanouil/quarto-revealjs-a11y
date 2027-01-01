@@ -102,6 +102,31 @@ await checkDeck(async ({ check, open }) => {
     on ? ["Hidden: First step."] : [],
     "announce-fragments, hidden",
   );
+  if (on) {
+    const step = ["Second step, first part.", "Second step, second part."];
+    await announcements(page, () => page.evaluate(() => window.Reveal.nextFragment()));
+    check(
+      await announcements(page, () => page.evaluate(() => window.Reveal.nextFragment())),
+      step,
+      "announce-fragments, two shown together",
+    );
+    check(
+      await announcements(page, () => page.evaluate(() => window.Reveal.prevFragment())),
+      step.map((text) => `Hidden: ${text}`),
+      "announce-fragments, two hidden together",
+    );
+    const last = () => {
+      const { h } = window.Reveal.getIndices(
+        window.Reveal.getSlides().at(-1),
+      );
+      window.Reveal.slide(h, 2);
+    };
+    check(
+      (await announcements(page, () => page.evaluate(last)))[0],
+      "Slide 12 of 12, sub-slide 3: Second vertical slide",
+      "announce-slide-numbers, the last slide of a vertical stack",
+    );
+  }
 
   check(
     await page.$$eval("[data-setting='font-size']", (ranges) =>
