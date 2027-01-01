@@ -97,6 +97,13 @@ await checkDeck(async ({ check, open }) => {
     "announce-fragments, hidden",
   );
 
+  check(
+    await page.$$eval("[data-setting='font-size']", (ranges) =>
+      ranges.map((range) => [range.min, range.max]),
+    ),
+    on ? [["50", "200"]] : [],
+    "font-size-min and font-size-max",
+  );
   await page.keyboard.press("Equal");
   check(await fontSize(page), on ? "110%" : "", "font-size-controls, +");
   await page.keyboard.press("0");
