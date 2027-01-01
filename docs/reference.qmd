@@ -83,7 +83,7 @@ Invalid values for `pointer-indicator` fall back to the defaults with a console 
 : The default shortcuts. {.striped .hover tbl-colwidths="[20,80]"}
 
 Each key is bound only when its feature is on, so <kbd>P</kbd> does nothing until `pointer-indicator` is enabled.
-The menu and pointer shortcuts are configurable.
+The menu and pointer shortcuts are configurable: give one letter or one digit.
 
 ## What persists
 
