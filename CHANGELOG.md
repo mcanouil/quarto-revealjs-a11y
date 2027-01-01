@@ -5,6 +5,9 @@
 - fix: Start the deck when a `shortcut` is an unquoted digit, such as `shortcut: 5`, or when `font-families` is not a list. The plugin stopped with an error, and the slides never appeared. (#66)
 - fix: Announce every fragment that one step shows or hides, when several share a `fragment-index`. Only the first one was announced. (#67)
 - fix: Count the vertical slides in the slide announcement. The last slide of a deck with a vertical stack was announced with a number below the total. (#67)
+- fix: Announce every fragment that one step shows or hides, when several share a `fragment-index`. Only the first one was announced.
+- fix: Count the vertical slides in the slide announcement. The last slide of a deck with a vertical stack was announced with a number below the total.
+- fix: Ignore a stored local font when `font-selection` is `false`. A font picked on another deck of the same site still applied.
 
 ## 0.4.4 (2026-12-30)
 

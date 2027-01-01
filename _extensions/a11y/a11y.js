@@ -2759,7 +2759,11 @@ window.RevealjsA11y =
           // Restore local font if one was previously selected.
           const storedLocalFont = storageGet("local-font");
           const storedFamilyIdx = storageGet("font-family");
-          if (storedLocalFont && storedFamilyIdx === "-1") {
+          if (
+            config.fontSelection &&
+            storedLocalFont &&
+            storedFamilyIdx === "-1"
+          ) {
             applyLocalFont(storedLocalFont);
           }
 

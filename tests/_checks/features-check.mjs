@@ -160,6 +160,13 @@ await checkDeck(async ({ check, open }) => {
     "transcript",
   );
 
+  const local = await open({ stored: { "local-font": "Papyrus", "font-family": "-1" } });
+  check(
+    await has(local, ".revealjs-a11y-font-override"),
+    on,
+    "font-selection, a stored local font",
+  );
+
   const calm = await open({ query: "?transition=fade", reducedMotion: "reduce" });
   check(
     await calm.evaluate(() => window.Reveal.getConfig().transition),
