@@ -73,6 +73,13 @@ const SETTINGS = [
     "Audio slide cue disabled",
   ],
   [
+    "transcript-print",
+    "false",
+    (page) => page.getAttribute("[data-setting='transcript-print']", "aria-checked"),
+    "false",
+    "Transcript excluded from print",
+  ],
+  [
     "pointer-indicator",
     "true",
     (page) => has(page, `${POINTER}:not([hidden])`),

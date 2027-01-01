@@ -110,4 +110,14 @@ await checkDeck(async ({ check, open }) => {
   ]) {
     check(await has(printed, selector), false, `print: no ${selector}`);
   }
+
+  const excluded = await open({
+    query: "?print-pdf",
+    stored: { "transcript-print": "false" },
+  });
+  check(
+    await texts(excluded, ".slides section > .transcript"),
+    ["In the transcript."],
+    "print: the reader turns the generated transcripts off",
+  );
 });

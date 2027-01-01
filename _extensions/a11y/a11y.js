@@ -1318,6 +1318,11 @@ window.RevealjsA11y =
       }
     }
 
+    function printsTranscript() {
+      const stored = storageGet("transcript-print");
+      return stored === null ? config.transcript.print : stored === "true";
+    }
+
     function setupPrintTranscript() {
       const topSections = revealElement.querySelectorAll(
         ".slides > section",
@@ -1341,9 +1346,7 @@ window.RevealjsA11y =
         toggleTranscript,
       );
 
-      const printEnabled =
-        storageGet("transcript-print") === "true" || config.transcript.print;
-      if (printEnabled && isPrintPdfView()) {
+      if (printsTranscript() && isPrintPdfView()) {
         setupPrintTranscript();
       }
     }
@@ -1731,10 +1734,7 @@ window.RevealjsA11y =
         '[data-setting="transcript-print"]',
       );
       if (tpSwitch) {
-        const active =
-          storageGet("transcript-print") === "true" ||
-          config.transcript.print;
-        tpSwitch.setAttribute("aria-checked", String(active));
+        tpSwitch.setAttribute("aria-checked", String(printsTranscript()));
       }
 
       const piSwitch = menu.querySelector(
@@ -2368,14 +2368,11 @@ window.RevealjsA11y =
             row.appendChild(transcriptBtn);
             fieldset.appendChild(row);
 
-            const printActive =
-              storageGet("transcript-print") === "true" ||
-              config.transcript.print;
             const printRow = createSwitch(
               "tp",
               "Print transcript",
               "transcript-print",
-              printActive,
+              printsTranscript(),
             );
             const printBtn = printRow.querySelector(
               '[data-setting="transcript-print"]',
