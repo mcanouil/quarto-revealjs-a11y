@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Start the deck when a `shortcut` is an unquoted digit, such as `shortcut: 5`, or when `font-families` is not a list. The plugin stopped with an error, and the slides never appeared. (#66)
+
 ## 0.4.4 (2026-12-30)
 
 - fix: Reach the links of the transcript with Tab and Shift+Tab. The focus trap of the dialog ignored them. (#62)

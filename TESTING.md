@@ -27,6 +27,7 @@ To run one deck, add `--filter` and its name, such as `--filter options`.
 | `options.qmd` | The values that a deck can set, the print view, and the choices that the plugin stores for the reader. |
 | `features-off.qmd` | The objects that turn a feature off, and a transcript written by hand. |
 | `invalid-values.qmd` | The limits and the fallback values. |
+| `unquoted-values.qmd` | A digit as a shortcut, and a list of fonts that is not a list. |
 | `enabled-off/deck.qmd` | A deck that turns the plugin off against `_metadata.yml`. |
 | `high-contrast.qmd` | The colours of the panel, the transcript, and the pointer in high contrast. |
 | `fragments-separate.qmd`, `fragments-together.qmd` | The pages of a printed deck with fragments. |

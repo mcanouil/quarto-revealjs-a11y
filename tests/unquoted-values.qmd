@@ -1,0 +1,27 @@
+---
+title: "Values that YAML does not read as text"
+format:
+  revealjs:
+    revealjs-plugins:
+      - a11y
+    revealjs-a11y:
+      font-families: false
+      menu:
+        shortcut: 5
+      pointer-indicator:
+        shortcut: 6
+_quarto:
+  tests:
+    run:
+      extension-test:
+        q2: "Reveal.js plugins are not loaded, quarto-dev/q2#1614"
+        check: node _checks/unquoted-values-check.mjs "$EXTENSION_TEST_OUTPUT"
+    revealjs:
+      ensureFileRegexMatches:
+        -
+          - '"shortcut":5'
+---
+
+## Slide
+
+Text.

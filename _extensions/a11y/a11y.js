@@ -163,6 +163,13 @@ window.RevealjsA11y =
       return fallback;
     }
 
+    function normaliseShortcut(value, fallback) {
+      const shortcut = typeof value === "number" ? String(value) : value;
+      return typeof shortcut === "string" && shortcut.length > 0
+        ? shortcut
+        : fallback;
+    }
+
     function normaliseMenu(value, fallback) {
       if (typeof value === "boolean") {
         return Object.assign({}, fallback, { enabled: value });
@@ -171,8 +178,7 @@ window.RevealjsA11y =
         return {
           enabled:
             value.enabled !== undefined ? value.enabled : fallback.enabled,
-          shortcut:
-            value.shortcut !== undefined ? value.shortcut : fallback.shortcut,
+          shortcut: normaliseShortcut(value.shortcut, fallback.shortcut),
           position:
             value.position !== undefined ? value.position : fallback.position,
         };
@@ -278,10 +284,7 @@ window.RevealjsA11y =
             value.colour != null ? value.colour : value.color,
             POINTER_DEFAULT_COLOUR,
           ),
-          shortcut:
-            typeof value.shortcut === "string" && value.shortcut.length > 0
-              ? value.shortcut
-              : "p",
+          shortcut: normaliseShortcut(value.shortcut, "p"),
         };
       }
       return fallback;
@@ -315,6 +318,9 @@ window.RevealjsA11y =
         false,
       );
       merged.menu = normaliseMenu(merged.menu, DEFAULT_CONFIG.menu);
+      if (!Array.isArray(merged.fontFamilies)) {
+        merged.fontFamilies = DEFAULT_CONFIG.fontFamilies;
+      }
       merged.fontSizeStep = Math.max(1, merged.fontSizeStep || DEFAULT_CONFIG.fontSizeStep);
       return merged;
     }
